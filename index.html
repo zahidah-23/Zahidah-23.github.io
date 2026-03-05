@@ -1,39 +1,645 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Portfolio Asiyah</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Aziza</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --white: #ffffff;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--white);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            border: 2px solid var(--white);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            margin-top: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .education, .hobbies {
+            margin-top: 2rem;
+        }
+
+        .education h3, .hobbies h3 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .education-item {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .education-item::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .education-item strong {
+            color: var(--text-dark);
+        }
+
+        .hobbies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .hobby-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .skill-percent {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: var(--bg-light);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .contact-card p {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <h1>Asiyah Zahidah Farhat</h1>
-    <p>Mahasiswa Ilmu Komputer | Web Beginner</p>
-</header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="profile-img">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>Halo, Saya Asiyah Zahidah Farhat </h1>
+            <p class="subtitle">Computer Science Student</p>
+            <a href="#projects" class="btn">Lihat Proyek</a>
+        </div>
+    </section>
 
-<section class="about">
-    <img src="assets/foto.jpg" alt="Foto Profil">
-    <p>Saya mahasiswa Universitas Halu Oleo yang tertarik pada teknologi dan pengembangan web.</p>
-</section>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>Tentang Saya</h2>
+            <p>About Me</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>About Me</h3>
+                <p>Saya <strong>Asiyah Zahidah Farhat</strong> sebagai <strong>Mahasiswa Ilmu Komputer Universitas Halu Oleo</strong>, Saat ini saya sedang berfokus dan mempelajari mengenai desain minimalis suatu web dan pembuatan portofolio modern :)</p>
+                
+                <div class="education">
+                    <h3><i class="fas fa-graduation-cap"></i> Pendidikan</h3>
+                    <div class="education-item">
+                        <strong>SD</strong> : SD Negeri 13 Lohia
+                    </div>
+                    <div class="education-item">
+                        <strong>SMP</strong> : SMPS Teknologi Informatika Raha
+                    </div>
+                    <div class="education-item">
+                        <strong>SMA</strong> : SMKS Teknologi Informatika Raha
+                    </div>
+                    <div class="education-item">
+                        <strong>Universitas</strong> : Universitas Halu Oleo, Jurusan Ilmu Komputer, Angkatan 2024
+                    </div>
+                </div>
+            </div>
 
-<section class="skills">
-    <h2>Keahlian</h2>
-    <ul>
-        <li>HTML & CSS</li>
-        <li>Dasar Java</li>
-        <li>Microsoft Office</li>
-    </ul>
-</section>
+            <div class="about-text">
+                
 
-<section class="projects">
-    <h2>Project</h2>
-    <p>✔ Website CV Sederhana</p>
-    <p>✔ Program Java Biodata</p>
-</section>
+                <div class="education" style="margin-top: 2rem;">
+                    <h3><i class="fas fa-code"></i> Fokus Belajar</h3>
+                    <div class="education-item">Web Development</div>
+                    <div class="education-item">Database</div>
+                    <div class="education-item">Mobile Development</div>
+                    <div class="education-item">Problem Solving</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<footer>
-    <p>Email: asiyah@email.com</p>
-</footer>
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-title">
+            <h2>Skills Saya</h2>
+            <p>My Skills</p>
+        </div>
+
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name"><i class="fab fa-html5"></i> HTML & CSS</span>
+                    <span class="skill-percent">30%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 30%"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name"><i class="fab fa-js"></i> JavaScript</span>
+                    <span class="skill-percent">20%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 20%"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name"><i class="fab fa-react"></i> React.js</span>
+                    <span class="skill-percent">45%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 45%"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name"><i class="fas fa-palette"></i> SQL</span>
+                    <span class="skill-percent">40%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 40%"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name"><i class="fab fa-python"></i> Python</span>
+                    <span class="skill-percent">30%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 30%"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span class="skill-name"><i class="fas fa-database"></i> Database</span>
+                    <span class="skill-percent">40%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 40%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-title">
+            <h2>Proyek Saya</h2>
+            <p>My Projects</p>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Aplikasi GenderBridgeEdu</h3>
+                    <p>Tergabung dalam tim pembuatan aplikasi GenderBridge Edu, yang hadir sebagai platform edukasi digital yang ditujukan bagi siswa dan mahasiswa untuk belajar, berdiskusi, serta melaporkan situasi yang berkaitan dengan ketimpangan gender di lingkungan pendidikan..</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Aplikasi Penyewaan UKM UKKI</h3>
+                    <p>Mengembangkan aplikasi yang dapat memudahkan UKM UKKI dalam menjalankan usaha.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Portfolio</h3>
+                    <p>Desain portfolio interaktif dengan tema modern.</p>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Kontak Saya</h2>
+            <p>Get In Touch</p>
+        </div>
+
+        <div class="contact-container">
+            <a href="mailto:azizarj14@gmail.com" class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email</h3>
+                <p>asiyahzahidahfarhat1@gmail.com</p>
+            </a>
+
+            <a href="https://wa.me/6282288747005" class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Telepon</h3>
+                <p>+62 822-8874-7005</p>
+            </a>
+
+            <a href="https://www.instagram.com/aszfa_23?igsh=aHptajNyYXlhZzAw" class="contact-card">
+                <div class="contact-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3>Instagram</h3>
+                <p>@aszfa_23</p>
+            </a>
+
+            <a href="https://github.com/zahidah-23" class="contact-card">
+                <div class="contact-icon">
+                    <i class="fab fa-github"></i>
+                </div>
+                <h3>GitHub</h3>
+                <p>github.com/zahidah-23</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Asiyah. All Rights Reserved. | Made with <i class="fas fa-heart" style="color: #e74c3c;"></i> by Aziza</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animate skills on scroll
+        const skillsSection = document.querySelector('.skills');
+        const skillBars = document.querySelectorAll('.skill-progress');
+        let animated = false;
+
+        window.addEventListener('scroll', () => {
+            if (!animated && window.scrollY + window.innerHeight > skillsSection.offsetTop) {
+                skillBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+                animated = true;
+            }
+        });
+    </script>
 
 </body>
 </html>
